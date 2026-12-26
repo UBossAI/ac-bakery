@@ -1,0 +1,29 @@
+---
+import { miniDesserts } from '../../config/menu';
+import { t, type Lang } from '../../i18n';
+import BulletList from '../ui/BulletList.astro';
+import HairlineRule from '../ui/HairlineRule.astro';
+import PhotoSlot from '../ui/PhotoSlot.astro';
+import PriceTable from './PriceTable.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section id="mini-desserts" aria-labelledby="mini-heading" class="section bg-cream-deep">
+  <div class="container-page">
+    <div class="mb-10 text-center">
+      <h2 id="mini-heading" class="label text-base leading-relaxed text-balance">
+        {t(lang, 'mini.heading')}
+      </h2>
+      <HairlineRule />
+    </div>
+    <div class="grid gap-10 md:grid-cols-2">
+      <BulletList items={miniDesserts.map((id) => t(lang, `mini.${id}`))} />
+      <PhotoSlot class="aspect-[4/3] w-full bg-cream md:aspect-auto" />
+    </div>
+    <PriceTable lang={lang} />
+  </div>
+</section>

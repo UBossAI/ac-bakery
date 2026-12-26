@@ -1,0 +1,61 @@
+---
+import {
+  specialties,
+  specialtiesWithNote,
+  specialtyPhotos,
+  type SpecialtyId,
+} from '../../config/menu';
+import { t, type Lang } from '../../i18n';
+import Photo from '../ui/Photo.astro';
+import PhotoSlot from '../ui/PhotoSlot.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// Her staggered desktop layout on a 3-column grid.
+const placement: Record<SpecialtyId, string> = {
+  cheesecake: 'md:col-start-1 md:row-start-1',
+  tiramisu: 'md:col-start-3 md:row-start-1',
+  chocoflan: 'md:col-start-2 md:row-start-2',
+  'caramel-flan': 'md:col-start-1 md:row-start-3',
+  carlota: 'md:col-start-3 md:row-start-3',
+};
+
+const noteKey = (id: SpecialtyId) => specialtiesWithNote.find((withNote) => withNote === id);
+---
+
+<section
+  data-section="specialties"
+  aria-labelledby="specialties-heading"
+  class="section bg-cream-deep"
+>
+  <div class="container-page">
+    <SectionHeading id="specialties-heading">{t(lang, 'specialties.heading')}</SectionHeading>
+    <ul class="grid gap-10 md:grid-cols-3 md:gap-x-10 md:gap-y-2">
+      {specialties.map((id) => {
+        const photo = specialtyPhotos[id];
+        const note = noteKey(id);
+        return (
+          <li class:list={['text-center', placement[id]]}>
+            {photo ? (
+              <Photo
+                id={photo}
+                lang={lang}
+                widths={[320, 480, 640]}
+                sizes="(min-width: 768px) 320px, 100vw"
+                class="rounded-card aspect-[4/3] w-full object-cover"
+              />
+            ) : (
+              <PhotoSlot class="aspect-[4/3] w-full bg-cream" />
+            )}
+            <h3 class="label mt-4 text-lg">{t(lang, `specialty.${id}.name`)}</h3>
+            {note && <p class="mt-1">{t(lang, `specialty.${note}.note`)}</p>}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

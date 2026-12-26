@@ -1,0 +1,36 @@
+---
+import { business } from '../../config/business';
+import { t, type Lang } from '../../i18n';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// Empty config values render nothing.
+const links = [
+  { href: business.instagramUrl, text: t(lang, 'contact.instagram') },
+  { href: business.phone && `tel:${business.phone}`, text: business.phone },
+  { href: business.email && `mailto:${business.email}`, text: business.email },
+].filter((link) => link.href);
+---
+
+<section id="contact" aria-labelledby="contact-heading" class="section bg-cream-deep text-center">
+  <div class="container-page">
+    <SectionHeading id="contact-heading">{t(lang, 'contact.heading')}</SectionHeading>
+    <Button href="#order">{t(lang, 'contact.order')}</Button>
+    {links.length > 0 && (
+      <ul class="mt-8">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} class="inline-flex min-h-11 items-center underline">
+              {link.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

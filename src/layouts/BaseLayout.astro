@@ -1,0 +1,38 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/jost/latin-400.css';
+import '@fontsource/jost/latin-500.css';
+import serifFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import sansFont from '@fontsource/jost/files/jost-latin-400-normal.woff2?url';
+import { business } from '../config/business';
+import { t, type Lang } from '../i18n';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${business.name} | ${t(lang, 'meta.title')}`}</title>
+    <meta name="description" content={t(lang, 'meta.description')} />
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="label bg-white sr-only text-sm focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:px-4 focus:py-3"
+    >
+      {t(lang, 'a11y.skip')}
+    </a>
+    <slot />
+  </body>
+</html>

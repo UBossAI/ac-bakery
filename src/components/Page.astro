@@ -1,0 +1,37 @@
+---
+/** Composes the sections in order. Both language pages render this. */
+import type { Lang } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import About from './sections/About.astro';
+import CakeFlavors from './sections/CakeFlavors.astro';
+import Contact from './sections/Contact.astro';
+import Extras from './sections/Extras.astro';
+import Footer from './sections/Footer.astro';
+import Header from './sections/Header.astro';
+import Hero from './sections/Hero.astro';
+import MiniDesserts from './sections/MiniDesserts.astro';
+import OrderForm from './sections/OrderForm.astro';
+import Specialties from './sections/Specialties.astro';
+import Strawberries from './sections/Strawberries.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<BaseLayout lang={lang}>
+  <Header lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+    <CakeFlavors lang={lang} />
+    <Specialties lang={lang} />
+    <Extras lang={lang} />
+    <MiniDesserts lang={lang} />
+    <Strawberries lang={lang} />
+    <OrderForm lang={lang} />
+    <About lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>

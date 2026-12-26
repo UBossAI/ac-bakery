@@ -1,0 +1,24 @@
+---
+import { strawberryFlavors } from '../../config/menu';
+import { t, type Lang } from '../../i18n';
+import BulletList from '../ui/BulletList.astro';
+import PhotoSlot from '../ui/PhotoSlot.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section data-section="strawberries" aria-labelledby="strawberries-heading" class="section">
+  <div class="container-page grid items-center gap-10 md:grid-cols-2">
+    <PhotoSlot class="aspect-square w-full" />
+    <div>
+      <h2 id="strawberries-heading" class="label mb-6 text-lg">
+        {t(lang, 'strawberries.heading')}
+      </h2>
+      <BulletList items={strawberryFlavors.map((id) => t(lang, `strawberry.${id}`))} />
+      <p class="mt-8">{t(lang, 'strawberries.includes')}</p>
+    </div>
+  </div>
+</section>

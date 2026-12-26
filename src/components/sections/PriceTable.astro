@@ -1,0 +1,41 @@
+---
+import { packages } from '../../config/menu';
+import { packagePricing } from '../../config/pricing';
+import { t, type Lang } from '../../i18n';
+import { formatPrice } from '../../lib/format';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const columns = ['package', 'pieces', 'price'] as const;
+const cell = 'label px-1 py-6 text-center text-xs sm:text-sm';
+---
+
+<table
+  class="mt-12 w-full table-fixed border-separate border-spacing-2"
+  aria-labelledby="mini-heading"
+>
+  <thead>
+    <tr>
+      {columns.map((column) => (
+        <th scope="col" class:list={[cell, 'bg-cream']}>
+          {t(lang, `table.${column}`)}
+        </th>
+      ))}
+    </tr>
+  </thead>
+  <tbody>
+    {packages.map((id) => (
+      <tr>
+        <th scope="row" class:list={[cell, 'bg-sand']}>
+          {t(lang, `package.${id}`)}
+        </th>
+        <td class:list={[cell, 'bg-blush']}>
+          {packagePricing[id].pieces} {t(lang, 'package.unit')}
+        </td>
+        <td class:list={[cell, 'bg-blush']}>{formatPrice(packagePricing[id].price)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

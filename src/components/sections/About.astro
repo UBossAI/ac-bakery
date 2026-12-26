@@ -1,0 +1,28 @@
+---
+/** Her thank-you note, word for word. */
+import { business } from '../../config/business';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section id="about" aria-labelledby="about-heading" class="section py-28 text-center md:py-40">
+  <div class="mx-auto max-w-2xl">
+    <h2 id="about-heading" class="font-serif text-4xl font-semibold text-balance">
+      {t(lang, 'about.heading')}
+    </h2>
+    <div class="mt-8 space-y-2 text-xl">
+      <p>{t(lang, 'about.thanks')}</p>
+      <p class="text-balance">{t(lang, 'about.craft')}</p>
+      <p>{t(lang, 'about.pleasure')}</p>
+    </div>
+    <p class="mt-10 text-xl">
+      {t(lang, 'about.closing')}
+      <br />
+      {business.signature}
+    </p>
+  </div>
+</section>

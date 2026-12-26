@@ -1,0 +1,18 @@
+---
+import HairlineRule from './HairlineRule.astro';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<div class="mb-12 text-center">
+  <h2
+    id={id}
+    class="font-serif text-4xl font-semibold tracking-wider text-balance uppercase md:text-5xl"
+  >
+    <slot />
+  </h2>
+  <HairlineRule />
+</div>

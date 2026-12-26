@@ -1,0 +1,24 @@
+---
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+  linkClass?: string;
+}
+const { lang, class: className, linkClass } = Astro.props;
+const sections = ['flavors', 'order', 'about', 'contact'] as const;
+---
+
+<ul class={className}>
+  {sections.map((section) => (
+    <li>
+      <a
+        href={`#${section}`}
+        class:list={['label flex min-h-11 items-center justify-center text-center', linkClass]}
+      >
+        {t(lang, `nav.${section}`)}
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,35 @@
+---
+import { cakeFlavorPhotos, cakeFlavors } from '../../config/menu';
+import { t, type Lang } from '../../i18n';
+import Photo from '../ui/Photo.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section id="flavors" aria-labelledby="flavors-heading" class="section">
+  <div class="container-page">
+    <SectionHeading id="flavors-heading">{t(lang, 'flavors.heading')}</SectionHeading>
+    <!-- Fills column by column, like her Canva: three on the left, three on the right. -->
+    <ul class="grid gap-10 md:grid-flow-col md:grid-cols-2 md:grid-rows-3 md:gap-x-20">
+      {cakeFlavors.map((id) => (
+        <li class="grid grid-cols-[7rem_1fr] items-start gap-5 md:grid-cols-[9rem_1fr]">
+          <Photo
+            id={cakeFlavorPhotos[id]}
+            lang={lang}
+            widths={[224, 336, 448]}
+            sizes="(min-width: 768px) 144px, 112px"
+            class="rounded-card aspect-[5/6] w-full object-cover"
+          />
+          <div>
+            <h3 class="label text-base">{t(lang, `flavor.${id}.name`)}</h3>
+            <p class="mt-3">{t(lang, `flavor.${id}.description`)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
