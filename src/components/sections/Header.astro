@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 
 <header class="border-hairline border-b px-4 md:hidden">
   <div class="flex items-center justify-between">
-    <a href="#main" class="flex min-h-11 items-center text-3xl" aria-label={business.name}>
+    <a href="#main" class="flex min-h-11 min-w-11 items-center text-3xl" aria-label={business.name}>
       {business.wordmark.initials}
     </a>
     <LanguageToggle lang={lang} />

@@ -9,7 +9,8 @@
   --color-cocoa: #3b2f2a;
   /* Spec value #7A6A5E is below 4.5:1 on cream-deep, so it is darkened. */
   --color-taupe: #665750;
-  --color-hairline: #cbbba9;
+  /* Spec value #CBBBA9 is below 3:1 for borders, so it is darkened. */
+  --color-hairline: #8a7a6a;
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Jost', system-ui, sans-serif;

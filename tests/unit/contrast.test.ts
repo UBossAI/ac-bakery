@@ -16,6 +16,11 @@ function luminance(token: string): number {
 describe('text contrast', () => {
   const backgrounds = ['cream', 'cream-deep', 'sand', 'blush', 'white'];
 
+  it.each(['cream', 'cream-deep', 'white'])('borders reach 3:1 on %s', (background) => {
+    const ratio = (luminance(background) + 0.05) / (luminance('hairline') + 0.05);
+    expect(ratio).toBeGreaterThanOrEqual(3);
+  });
+
   it.each(backgrounds)('cocoa and taupe reach 4.5:1 on %s', (background) => {
     const text = background === 'sand' ? ['cocoa'] : ['cocoa', 'taupe'];
     for (const color of text) {

@@ -16,3 +16,5 @@ All files below are **generated placeholders**, not her work. Never caption them
 | strawberry-shortcake-slice.jpg             | Generated placeholder |
 | tiramisu-cake-slice.jpg                    | Generated placeholder |
 | tres-leches-cake-slice.jpg                 | Generated placeholder |
+| chocolate-strawberries-box.jpg             | Generated placeholder |
+| mini-desserts-assortment.jpg               | Generated placeholder |

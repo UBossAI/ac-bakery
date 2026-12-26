@@ -3,7 +3,7 @@ import { miniDesserts } from '../../config/menu';
 import { t, type Lang } from '../../i18n';
 import BulletList from '../ui/BulletList.astro';
 import HairlineRule from '../ui/HairlineRule.astro';
-import PhotoSlot from '../ui/PhotoSlot.astro';
+import Photo from '../ui/Photo.astro';
 import PriceTable from './PriceTable.astro';
 
 interface Props {
@@ -22,7 +22,13 @@ const { lang } = Astro.props;
     </div>
     <div class="grid gap-10 md:grid-cols-2">
       <BulletList items={miniDesserts.map((id) => t(lang, `mini.${id}`))} />
-      <PhotoSlot class="aspect-[4/3] w-full bg-cream md:aspect-auto" />
+      <Photo
+        id="mini-desserts"
+        lang={lang}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 768px) 520px, 100vw"
+        class="rounded-card aspect-[4/3] w-full self-start object-cover"
+      />
     </div>
     <PriceTable lang={lang} />
   </div>

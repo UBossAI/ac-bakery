@@ -16,7 +16,7 @@ const { lang } = Astro.props;
   data-section="hero"
   class="relative md:flex md:min-h-[44rem] md:items-center md:overflow-hidden"
 >
-  <div class="relative h-72 overflow-hidden md:absolute md:inset-0 md:h-auto">
+  <div class="relative h-96 overflow-hidden md:absolute md:inset-0 md:h-auto">
     <Photo
       id="hero"
       lang={lang}
@@ -26,11 +26,11 @@ const { lang } = Astro.props;
       priority
     />
     <!-- Flat tint so the white wordmark stays readable on the light photo. -->
-    <div class="bg-cocoa/35 absolute inset-0"></div>
+    <div class="bg-cocoa/40 absolute inset-0"></div>
   </div>
 
   <div class="relative md:grid md:w-full md:grid-cols-[1fr_20rem] md:gap-12 md:px-12">
-    <h1 class="text-white absolute inset-x-0 -top-72 flex h-72 flex-col items-center justify-center text-center [text-shadow:0_1px_12px_rgb(59_47_42/0.45)] md:static md:h-auto">
+    <h1 class="text-white absolute inset-x-0 -top-96 flex h-96 flex-col items-center justify-start pt-8 text-center [text-shadow:0_1px_12px_rgb(59_47_42/0.45)] md:static md:h-auto md:items-start md:justify-center md:pt-0">
       <span class="sr-only">{business.name}</span>
       <span aria-hidden="true">
         <Wordmark />

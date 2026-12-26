@@ -128,6 +128,10 @@ export const en = {
   'footer.privacy': 'Privacy policy',
   'footer.terms': 'Terms',
 
+  'alt.strawberries':
+    'Open box of chocolate-covered strawberries with dark, milk, white and green drizzled coatings',
+  'alt.mini-desserts':
+    'Plate of mini cheesecakes, dessert cups, brownies with cream and berry tarts',
   'alt.hero':
     'Dessert table with a three-tier ivory cake, macarons, mini desserts and white flowers',
   'alt.red-velvet': 'Slice of red velvet cake with cream cheese frosting',

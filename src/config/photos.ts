@@ -41,6 +41,16 @@ export const photos = {
   pistachio: placeholder('pistachio-cream-still-life.jpg', 'alt.pistachio', 'Flavor panel'),
   coconut: placeholder('coconut-still-life.jpg', 'alt.coconut', 'Flavor panel'),
   coffee: placeholder('coffee-beans-and-mascarpone-still-life.jpg', 'alt.coffee', 'Flavor panel'),
+  strawberries: placeholder(
+    'chocolate-strawberries-box.jpg',
+    'alt.strawberries',
+    'Premium chocolate strawberries',
+  ),
+  'mini-desserts': placeholder(
+    'mini-desserts-assortment.jpg',
+    'alt.mini-desserts',
+    'Mini desserts',
+  ),
 } satisfies Record<string, PhotoEntry>;
 
 export type PhotoId = keyof typeof photos;

@@ -2,7 +2,7 @@
 import { strawberryFlavors } from '../../config/menu';
 import { t, type Lang } from '../../i18n';
 import BulletList from '../ui/BulletList.astro';
-import PhotoSlot from '../ui/PhotoSlot.astro';
+import Photo from '../ui/Photo.astro';
 
 interface Props {
   lang: Lang;
@@ -12,7 +12,13 @@ const { lang } = Astro.props;
 
 <section data-section="strawberries" aria-labelledby="strawberries-heading" class="section">
   <div class="container-page grid items-center gap-10 md:grid-cols-2">
-    <PhotoSlot class="aspect-square w-full" />
+    <Photo
+      id="strawberries"
+      lang={lang}
+      widths={[480, 720, 960]}
+      sizes="(min-width: 768px) 520px, 100vw"
+      class="rounded-card aspect-square w-full object-cover"
+    />
     <div>
       <h2 id="strawberries-heading" class="label mb-6 text-lg">
         {t(lang, 'strawberries.heading')}
