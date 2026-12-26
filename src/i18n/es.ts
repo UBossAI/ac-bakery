@@ -127,8 +127,8 @@ export const es: Dictionary = {
 
   'contact.heading': 'CONTÁCTANOS',
   'contact.order': 'Haz tu pedido con el formulario',
-  'contact.instagram': 'Instagram',
 
+  'footer.instagram': '{shortName} en Instagram',
   'footer.privacy': 'Política de privacidad',
   'footer.terms': 'Términos',
 

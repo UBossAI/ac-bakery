@@ -103,5 +103,5 @@ Without JavaScript the form posts its raw fields to the same URL, not the payloa
 - Every photo is a generated placeholder (`src/config/photos.ts`). To swap in a real one, add the
   file to `src/assets/photos/` and edit its entry.
 - A specialty without a photo falls back to a typographic card (`PhotoSlot.astro`).
-- Contact details are empty in `src/config/business.ts` and render nothing.
+- Phone, email and town are empty in `src/config/business.ts` and render nothing.
 - Cake prices and servings are examples to confirm with the owner.

@@ -9,8 +9,13 @@ import { en } from '../../src/i18n/en';
 
 describe('business', () => {
   it('has no invented contact details', () => {
-    const { instagramUrl, phone, email, location } = business;
-    expect([instagramUrl, phone, email, location]).toEqual(['', '', '', '']);
+    const { phone, email, location } = business;
+    expect([phone, email, location]).toEqual(['', '', '']);
+  });
+
+  it('has her confirmed Instagram', () => {
+    expect(business.instagramHandle).toBe('@angeliic.pastry');
+    expect(business.instagramUrl).toBe('https://www.instagram.com/angeliic.pastry/');
   });
 });
 

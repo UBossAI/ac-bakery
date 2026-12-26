@@ -123,8 +123,8 @@ export const en = {
 
   'contact.heading': 'CONTACT US',
   'contact.order': 'Order through the order form',
-  'contact.instagram': 'Instagram',
 
+  'footer.instagram': '{shortName} on Instagram',
   'footer.privacy': 'Privacy policy',
   'footer.terms': 'Terms',
 

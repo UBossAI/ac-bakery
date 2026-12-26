@@ -1,6 +1,7 @@
 ---
 import { business } from '../../config/business';
 import { t, type Lang } from '../../i18n';
+import InstagramLink from '../ui/InstagramLink.astro';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
@@ -11,7 +12,6 @@ const { lang } = Astro.props;
 
 // Empty config values render nothing.
 const links = [
-  { href: business.instagramUrl, text: t(lang, 'contact.instagram') },
   { href: business.phone && `tel:${business.phone}`, text: business.phone },
   { href: business.email && `mailto:${business.email}`, text: business.email },
 ].filter((link) => link.href);
@@ -21,6 +21,11 @@ const links = [
   <div class="container-page">
     <SectionHeading id="contact-heading">{t(lang, 'contact.heading')}</SectionHeading>
     <Button href="#order">{t(lang, 'contact.order')}</Button>
+    {business.instagramUrl && (
+      <div class="mt-6">
+        <InstagramLink lang={lang} />
+      </div>
+    )}
     {links.length > 0 && (
       <ul class="mt-8">
         {links.map((link) => (
