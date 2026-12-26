@@ -7,7 +7,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 // The handle is included so the accessible name contains the visible text (WCAG 2.5.3).
-const label = `${t(lang, 'footer.instagram')} (${business.instagramHandle})`;
+const label = `${t(lang, 'footer.instagram')} ${business.instagramHandle}`;
 ---
 
 <a

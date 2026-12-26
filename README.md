@@ -12,11 +12,62 @@ Needs Node 26 (see `.nvmrc`).
 ## Test
 
     npm run lint && npm run format:check && npm run check && npm test
-    npm run build
+    npm run build && npm run check:secrets
     npx playwright install chromium   # first time only
-    npm run test:e2e                  # runs against the built site
+    npm run test:e2e                  # includes the axe accessibility gate
+    npm run lighthouse                # needs Chrome
+
+`test:e2e` expects a normal (preview) build. `lighthouse` makes a production-mode build into
+`dist/`, so run `npm run build` again afterwards. If a dev server holds port 4321, set
+`E2E_PORT=4399`.
+
+Lighthouse budgets (mobile): performance 90, accessibility 95, best practices 95, SEO 90.
+
+CI also runs the gitleaks CLI over the whole history. Before making the repo public, run
+`gitleaks git --redact`, `git log --stat` and `git ls-files` and read the results.
 
 For screenshots, keep `npm run preview -- --host 127.0.0.1` running, then `npm run screenshots`.
+
+## Environment variables
+
+| Name                         | Purpose                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| `PUBLIC_SITE_URL`            | Full origin, used for canonical, hreflang, social tags, sitemap and llms.txt   |
+| `PUBLIC_SITE_ENV`            | Only `production` opens the site to search engines. Anything else is a preview |
+| `PUBLIC_ORDER_ENDPOINT`      | n8n webhook for the order form. Empty means stub mode                          |
+| `PUBLIC_MONITORING_ENDPOINT` | Optional. Empty sends nothing                                                  |
+
+All are read at build time, so redeploy after changing one.
+
+## Deploy a preview on Vercel
+
+1. In Vercel: **Add New, Project**, then import `UBossAI/ac-bakery`. Keep the detected Astro
+   settings. The Node version comes from `engines` in `package.json` (26).
+2. Before the first deploy, add these under **Environment Variables**, for both Production and
+   Preview: `PUBLIC_SITE_ENV` = `preview`, `PUBLIC_SITE_URL` = `https://acbakery.uboss.ai`.
+   Leave `PUBLIC_ORDER_ENDPOINT` empty until the webhook exists.
+3. Deploy. Then **Settings, Domains**: add `acbakery.uboss.ai` and create the DNS record Vercel
+   shows for it.
+4. Open the domain in a private window on your phone. It must load without a Vercel login. (The
+   domain follows the `main` branch; other deployment URLs may ask for one.)
+5. Check that `/robots.txt` says `Disallow: /`.
+
+Keep `PUBLIC_SITE_ENV=preview` until she says yes. To go live, set it to `production` with the
+final `PUBLIC_SITE_URL` and redeploy. The build fails if the URL is missing.
+
+## TODO before going live
+
+- [ ] Phone, email and town (`src/config/business.ts`)
+- [ ] Domain, then `PUBLIC_SITE_URL`
+- [ ] Cake prices (`src/config/pricing.ts`; `showEstimates: false` hides them)
+- [ ] Servings and the triple stack multiplier (`src/config/servings.ts`)
+- [ ] Order lead time (`src/config/order.ts`, now 3 days)
+- [ ] Specialty sizes and strawberry box sizes
+- [ ] Spanish review by the owner
+- [ ] Real photos (`src/config/photos.ts`)
+- [ ] n8n workflow and `PUBLIC_ORDER_ENDPOINT` (include `miniPackage.note`)
+- [ ] Privacy policy and terms pages
+- [ ] Owner's permission to list package prices in structured data (`src/config/seo.ts`)
 
 ## Languages
 

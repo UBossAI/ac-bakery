@@ -1,7 +1,8 @@
 /** English copy. Menu text is hers: do not reword it. */
 export const en = {
-  'meta.title': 'Cakes and desserts',
-  'meta.description': 'Cake flavors, specialties, mini desserts and order form.',
+  'meta.title': 'Custom Cakes and Desserts',
+  'meta.description':
+    'Custom cakes, specialties, mini dessert packages and chocolate-covered strawberries. Send your order request online.',
 
   'a11y.skip': 'Skip to content',
   'a11y.nav': 'Main',

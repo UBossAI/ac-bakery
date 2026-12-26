@@ -2,8 +2,9 @@
 import type { Dictionary } from './index';
 
 export const es: Dictionary = {
-  'meta.title': 'Pasteles y postres',
-  'meta.description': 'Sabores de pastel, especialidades, mini postres y formulario de pedido.',
+  'meta.title': 'Pasteles y postres personalizados',
+  'meta.description':
+    'Pasteles personalizados, especialidades, paquetes de mini postres y fresas con chocolate. Envía tu pedido en línea.',
 
   'a11y.skip': 'Saltar al contenido',
   'a11y.nav': 'Principal',

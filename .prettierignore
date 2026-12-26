@@ -3,6 +3,7 @@ dist/
 .astro/
 playwright-report/
 test-results/
+.lighthouseci/
 docs/
 package-lock.json
 ac-bakery-website-claude-prompt.md

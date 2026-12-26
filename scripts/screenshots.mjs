@@ -2,7 +2,7 @@
 import { mkdir } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 
-const out = process.argv[2] ?? 'docs/screenshots/pr2';
+const out = process.argv[2] ?? 'docs/screenshots/pr3';
 const base = `http://127.0.0.1:${process.env.E2E_PORT ?? '4321'}`;
 const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } };
 const pages = { en: '/', es: '/es/' };
@@ -23,6 +23,8 @@ async function capture(browser, device, viewport, lang, path) {
   await page.locator('form[data-ready]').waitFor();
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: file(''), fullPage: true, quality: 80 });
+  // PAGES_ONLY=1 skips the panel and form steps.
+  if (process.env.PAGES_ONLY) return page.close();
 
   await page.locator('[data-flavor-trigger="red-velvet"]').click();
   const dialog = page.locator('dialog');

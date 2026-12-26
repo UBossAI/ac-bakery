@@ -28,5 +28,5 @@ Full spec: `ac-bakery-website-claude-prompt.md` (kept local, not committed).
 ## Milestones
 
 1. [x] Foundation and digitized Canva sections (EN/ES): merged
-2. [ ] Flavor panel, guided order form, n8n POST: in review
-3. [ ] SEO, structured data, preview protection, quality gates, Vercel steps
+2. [x] Flavor panel, guided order form, n8n POST: merged
+3. [ ] SEO, structured data, preview protection, quality gates, Vercel steps: in review

@@ -5,6 +5,7 @@ import '@fontsource/jost/latin-400.css';
 import '@fontsource/jost/latin-500.css';
 import serifFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
 import sansFont from '@fontsource/jost/files/jost-latin-400-normal.woff2?url';
+import Seo from '../components/Seo.astro';
 import { business } from '../config/business';
 import { t, type Lang } from '../i18n';
 import '../styles/global.css';
@@ -13,6 +14,8 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const title = `${business.name} | ${t(lang, 'meta.title')}`;
+const description = t(lang, 'meta.description');
 ---
 
 <!doctype html>
@@ -21,8 +24,9 @@ const { lang } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="build" content={__BUILD__} />
-    <title>{`${business.name} | ${t(lang, 'meta.title')}`}</title>
-    <meta name="description" content={t(lang, 'meta.description')} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <Seo lang={lang} title={title} description={description} />
     <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
