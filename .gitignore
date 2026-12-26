@@ -1,10 +1,12 @@
 _source/
 node_modules/
 dist/
+dist-turnstile/
 .astro/
 .vercel/
 .env*
 !.env.example
 playwright-report/
 test-results/
+.lighthouseci/
 .DS_Store

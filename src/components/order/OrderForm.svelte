@@ -18,11 +18,18 @@
   import StrawberryStep from './steps/StrawberryStep.svelte';
   import TypeStep from './steps/TypeStep.svelte';
   import { translator } from './strings';
-  import { submitOrder } from './submit';
+  import { submitOrder, VerificationError } from './submit';
+  import Turnstile from './Turnstile.svelte';
   import { minEventDate, validateStep, type Errors } from './validate';
 
-  let { lang, strings, endpoint }: { lang: 'en' | 'es'; strings: Dictionary; endpoint: string } =
-    $props();
+  interface Props {
+    lang: 'en' | 'es';
+    strings: Dictionary;
+    endpoint: string;
+    /** Empty means no security check. */
+    siteKey: string;
+  }
+  let { lang, strings, endpoint, siteKey }: Props = $props();
   const t = $derived(translator(strings));
 
   let order = $state(initialState());
@@ -37,6 +44,13 @@
   let heading = $state<HTMLElement>();
   let success = $state<HTMLElement>();
   let started = false;
+  let turnstile = $state<ReturnType<typeof Turnstile>>();
+  let token = $state('');
+  /** The widget itself failed; a new token clears it. */
+  let checkFailed = $state(false);
+  /** The endpoint refused a token; the message stays until the visitor sends again. */
+  let refused = $state(false);
+  let tokenMissing = $state(false);
 
   const steps = $derived(stepsFor(order.orderType));
   const index = $derived(steps.indexOf(step));
@@ -72,6 +86,8 @@
     step = next;
     errors = {};
     status = 'editing';
+    tokenMissing = false;
+    refused = false;
     trackEvent('order_step', { step: next });
     await tick();
     heading?.focus();
@@ -90,7 +106,13 @@
     if (status === 'sending' || photosBusy || !(await check())) return;
     const next = steps[index + 1];
     if (next) return go(next);
+    if (siteKey && !token) {
+      tokenMissing = true;
+      return;
+    }
 
+    tokenMissing = false;
+    refused = false;
     status = 'sending';
     try {
       await submitOrder(
@@ -98,13 +120,17 @@
         payload(),
         photos.map((photo) => photo.file),
         order.company,
+        token,
       );
       status = 'sent';
       trackEvent('order_submit_success');
       await tick();
       success?.focus();
     } catch (error) {
-      status = 'failed';
+      const unverified = error instanceof VerificationError;
+      status = unverified ? 'editing' : 'failed';
+      refused = unverified;
+      turnstile?.reset();
       reportError(error, { step: 'submit' });
       trackEvent('order_submit_error');
     }
@@ -216,6 +242,13 @@
       {/if}
     </div>
 
+    {#if siteKey && enhanced && step === 'contact'}
+      <Turnstile bind:this={turnstile} {siteKey} {lang} {t} bind:token bind:failed={checkFailed} />
+    {/if}
+    {#if siteKey}
+      <noscript><p class="mt-6 text-center">{t('turnstile.noscript')}</p></noscript>
+    {/if}
+
     <!-- Honeypot: hidden from people and assistive technology. -->
     <div class="hidden" aria-hidden="true">
       <input name="company" tabindex="-1" autocomplete="off" bind:value={order.company} />
@@ -224,6 +257,11 @@
     <div aria-live="polite" class="mt-6 text-center">
       {#if Object.keys(errors).length}<p class="error">{t('form.fix')}</p>{/if}
       {#if status === 'failed'}<p class="error">{t('form.failure')}</p>{/if}
+      {#if checkFailed || refused}
+        <p class="error">{t('turnstile.failed')}</p>
+      {:else if tokenMissing && !token}
+        <p>{t('turnstile.wait')}</p>
+      {/if}
     </div>
 
     <div class="mt-6 flex flex-wrap justify-center gap-3">

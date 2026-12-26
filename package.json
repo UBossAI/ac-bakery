@@ -16,9 +16,12 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "lighthouse": "PUBLIC_SITE_ENV=production PUBLIC_SITE_URL=http://127.0.0.1:4322 npm run build && lhci autorun"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
     "@astrojs/svelte": "9.1.7",
     "@fontsource/cormorant-garamond": "6.0.0",
     "@fontsource/jost": "6.0.0",
@@ -29,7 +32,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.18.0",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",

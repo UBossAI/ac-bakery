@@ -1,7 +1,8 @@
 /** English copy. Menu text is hers: do not reword it. */
 export const en = {
-  'meta.title': 'Cakes and desserts',
-  'meta.description': 'Cake flavors, specialties, mini desserts and order form.',
+  'meta.title': 'Custom Cakes and Desserts',
+  'meta.description':
+    'Custom cakes, specialties, mini dessert packages and chocolate-covered strawberries. Send your order request online.',
 
   'a11y.skip': 'Skip to content',
   'a11y.nav': 'Main',
@@ -163,6 +164,12 @@ export const en = {
   'form.progress': 'Step {current} of {total}',
   'form.back': 'Back',
   'form.next': 'Continue',
+  'turnstile.label': 'Security check',
+  'turnstile.wait': 'The security check is still running. Please send again in a moment.',
+  'turnstile.failed':
+    'We could not complete the security check. Your answers are still here. Please try again in a moment.',
+  'turnstile.again': 'Try the check again',
+  'turnstile.noscript': 'Please turn on JavaScript to send your order request.',
   'form.send': 'Send order request',
   'form.sending': 'Sending',
   'form.optional': 'optional',

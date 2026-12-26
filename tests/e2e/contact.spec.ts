@@ -13,8 +13,8 @@ for (const { lang, path } of languages) {
 }
 
 for (const [path, label] of [
-  ['/', 'A.C Bakery on Instagram (@angeliic.pastry)'],
-  ['/es/', 'A.C Bakery en Instagram (@angeliic.pastry)'],
+  ['/', 'A.C Bakery on Instagram @angeliic.pastry'],
+  ['/es/', 'A.C Bakery en Instagram @angeliic.pastry'],
 ] as const) {
   test(`${path}: footer links to Instagram in a new tab`, async ({ page }) => {
     await page.goto(path);

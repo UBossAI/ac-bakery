@@ -1,0 +1,56 @@
+---
+/** Canonical, hreflang, social tags, preview protection and structured data. */
+import { getImage } from 'astro:assets';
+import hero from '../assets/photos/hero-dessert-table-placeholder.jpg';
+import { business } from '../config/business';
+import { ogLocales } from '../config/seo';
+import { paths, t, type Lang } from '../i18n';
+import { markdownPaths } from '../lib/markdown';
+import { absoluteUrl, isProduction } from '../lib/site';
+import { bakeryJsonLd, serializeJsonLd } from '../lib/structuredData';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+const { lang, title, description } = Astro.props;
+
+const site = Astro.site!;
+const url = absoluteUrl(paths[lang], site);
+const share = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const image = absoluteUrl(share.src, site);
+const other: Lang = lang === 'en' ? 'es' : 'en';
+---
+
+{!isProduction(import.meta.env.PUBLIC_SITE_ENV) && (
+  <meta name="robots" content="noindex, nofollow" />
+)}
+<link rel="canonical" href={url} />
+<link rel="describedby" href="/llms.txt" />
+<link rel="alternate" type="text/markdown" href={markdownPaths[lang]} />
+<link rel="alternate" hreflang="en" href={absoluteUrl(paths.en, site)} />
+<link rel="alternate" hreflang="es" href={absoluteUrl(paths.es, site)} />
+<link rel="alternate" hreflang="x-default" href={absoluteUrl(paths.en, site)} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={business.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={t(lang, 'alt.hero')} />
+<meta property="og:locale" content={ogLocales[lang]} />
+<meta property="og:locale:alternate" content={ogLocales[other]} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={serializeJsonLd(bakeryJsonLd(lang, url, image))}
+/>
