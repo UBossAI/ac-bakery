@@ -26,7 +26,10 @@ for (const { lang, path } of languages) {
 }
 
 test('robots.txt, sitemap and llms.txt are built', async ({ request }) => {
-  expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('User-agent: facebookexternalhit\nAllow: /\n');
+  expect(robots).toMatch(/User-agent: \*\nDisallow: \/\n$/);
+  expect(robots).not.toContain('Googlebot');
   expect((await request.get('/sitemap-index.xml')).ok()).toBe(true);
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   expect(sitemap).toContain('hreflang="es"');
