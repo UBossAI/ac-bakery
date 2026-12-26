@@ -37,7 +37,7 @@ async function openContactStep(
   page: Page,
   path: string,
   statuses: number[] = [200],
-  script = { blocked: false },
+  script: { blocked: boolean; stalled?: boolean } = { blocked: false },
 ) {
   const posts: string[] = [];
   const scripts: string[] = [];
@@ -52,6 +52,7 @@ async function openContactStep(
   });
   await page.route('https://challenges.cloudflare.com/**', (route) => {
     if (script.blocked) return route.abort();
+    if (script.stalled) return; // never answered
     scripts.push(route.request().url());
     return route.fulfill({ contentType: 'text/javascript', body: fakeApi });
   });
@@ -133,5 +134,17 @@ test('a blocked script shows the message and can be retried', async ({ page }) =
   expect((await retry.boundingBox())!.height).toBeGreaterThanOrEqual(43.9);
   await retry.click();
   await expect(page.locator('[data-turnstile] button')).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
+test('a stalled script gives up and offers a retry', async ({ page }) => {
+  await page.clock.install();
+  // Registered first, so the request is left hanging instead of being answered.
+  const { posts } = await openContactStep(page, '/', [200], { blocked: false, stalled: true });
+  const retry = page.getByRole('button', { name: 'Try the check again' });
+  await expect(retry).toBeHidden();
+  await page.clock.fastForward(16_000);
+  await expect(retry).toBeVisible();
+  await expect(page.locator('#order').getByText(/could not complete/)).toBeVisible();
   expect(posts).toEqual([]);
 });

@@ -2,6 +2,7 @@ _source/
 node_modules/
 dist/
 dist-turnstile/
+dist-e2e/
 .astro/
 .vercel/
 .env*

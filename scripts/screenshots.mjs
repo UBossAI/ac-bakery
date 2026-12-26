@@ -2,7 +2,7 @@
 import { mkdir } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 
-const out = process.argv[2] ?? 'docs/screenshots/pr3';
+const out = process.argv[2] ?? 'docs/screenshots/pr8';
 const base = `http://127.0.0.1:${process.env.E2E_PORT ?? '4321'}`;
 const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } };
 const pages = { en: '/', es: '/es/' };

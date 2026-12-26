@@ -17,9 +17,9 @@ Needs Node 26 (see `.nvmrc`).
     npm run test:e2e                  # includes the axe accessibility gate
     npm run lighthouse                # needs Chrome
 
-`test:e2e` expects a normal (preview) build. `lighthouse` makes a production-mode build into
-`dist/`, so run `npm run build` again afterwards. If a dev server holds port 4321, set
-`E2E_PORT=4399`.
+`test:e2e` makes its own preview build in `dist-e2e/` and ignores the values in `.env`.
+`lighthouse` makes a production-mode build into `dist/`, so run `npm run build` again afterwards.
+If a dev server holds port 4321, set `E2E_PORT=4399`.
 
 Lighthouse budgets (mobile): performance 90, accessibility 95, best practices 95, SEO 90.
 
@@ -64,7 +64,11 @@ key there is no widget. Stub mode still depends only on `PUBLIC_ORDER_ENDPOINT`.
   message. Send the CORS headers on the 403 too.
 - A token lasts 5 minutes and works once.
 
-To try it locally, use Cloudflare's test site key `1x00000000000000000000AA` (always passes).
+If the script fails or takes more than 15 seconds, the customer sees a retry message.
+
+Locally, put `PUBLIC_TURNSTILE_SITE_KEY=<key>` in `.env` in the repo root (git ignores it) and restart
+the dev server. `npm run screenshots` sends a test order, so build for it with
+`PUBLIC_TURNSTILE_SITE_KEY= npm run build`. To try the widget without your own key, use Cloudflare's test site key `1x00000000000000000000AA` (always passes).
 
 ## Deploy a preview on Vercel
 

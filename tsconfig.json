@@ -1,5 +1,12 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "dist-turnstile", "node_modules", "playwright-report", "test-results"]
+  "exclude": [
+    "dist",
+    "dist-turnstile",
+    "dist-e2e",
+    "node_modules",
+    "playwright-report",
+    "test-results"
+  ]
 }

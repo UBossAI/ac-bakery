@@ -13,6 +13,9 @@ declare global {
   }
 }
 
+/** A script that neither loads nor errors counts as failed after this long. */
+export const loadTimeoutMs = 15_000;
+
 let loading: Promise<TurnstileApi> | undefined;
 
 export function loadTurnstile(): Promise<TurnstileApi> {
@@ -21,11 +24,17 @@ export function loadTurnstile(): Promise<TurnstileApi> {
     script.src = scriptUrl;
     script.defer = true;
     const fail = () => {
+      clearTimeout(timer);
       script.remove();
       loading = undefined; // allow another attempt
       reject(new Error('Turnstile did not load'));
     };
-    script.onload = () => (window.turnstile ? resolve(window.turnstile) : fail());
+    const timer = setTimeout(fail, loadTimeoutMs);
+    script.onload = () => {
+      if (!window.turnstile) return fail();
+      clearTimeout(timer);
+      resolve(window.turnstile);
+    };
     script.onerror = fail;
     document.head.append(script);
   });
