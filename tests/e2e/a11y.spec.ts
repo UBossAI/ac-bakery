@@ -47,12 +47,14 @@ for (const { lang, path } of languages) {
 
   test(`${lang}: every link and button shows a focus outline when tabbed to`, async ({ page }) => {
     await page.goto(path);
+    await page.locator('html[data-flavor-panel]').waitFor();
     const count = await page.locator('a[href]:visible, button:visible').count();
     for (let i = 0; i < count; i++) {
       await page.keyboard.press('Tab');
       const focused = await page.evaluate(() => {
         const node = document.activeElement as HTMLElement;
-        const style = getComputedStyle(node);
+        // Radio and checkbox cards draw the outline on their label.
+        const style = getComputedStyle(node.closest('.choice') ?? node);
         return { name: node.outerHTML.slice(0, 80), outline: style.outlineStyle };
       });
       expect(focused.outline, focused.name).toBe('solid');

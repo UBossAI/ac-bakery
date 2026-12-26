@@ -9,6 +9,7 @@
   --color-cocoa: #3b2f2a;
   /* Spec value #7A6A5E is below 4.5:1 on cream-deep, so it is darkened. */
   --color-taupe: #665750;
+  --color-error: #8c2f23;
   /* Spec value #CBBBA9 is below 3:1 for borders, so it is darkened. */
   --color-hairline: #8a7a6a;
 
@@ -74,5 +75,123 @@
   .container-page {
     margin-inline: auto;
     max-width: 68rem;
+  }
+}
+
+@layer components {
+  /* Flavor cards: the button covers the card and only works once the panel has loaded. */
+  .flavor-trigger {
+    position: absolute;
+    inset: 0;
+    display: none;
+    cursor: pointer;
+  }
+  .view-details {
+    display: none;
+    opacity: 0;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    transition: opacity 300ms ease;
+  }
+  html[data-flavor-panel] .flavor-trigger,
+  html[data-flavor-panel] .view-details {
+    display: block;
+  }
+  .group:hover .view-details,
+  .group:focus-within .view-details {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .view-details {
+      opacity: 1;
+    }
+  }
+
+  .flavor-dialog::backdrop {
+    background: rgb(59 47 42 / 0.6);
+  }
+  .flavor-dialog[open] {
+    transition:
+      opacity 400ms ease,
+      translate 400ms ease;
+    @starting-style {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  /* Order form controls. */
+  .choice {
+    position: relative;
+    display: flex;
+    min-height: 2.75rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-card);
+    padding: 0.625rem 0.5rem;
+    text-align: center;
+    line-height: 1.3;
+    transition: background-color 300ms ease;
+  }
+  .choice input {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .choice:has(:checked) {
+    border-color: var(--color-cocoa);
+    background: var(--color-cream-deep);
+    box-shadow: inset 0 0 0 1px var(--color-cocoa);
+  }
+  .choice:has(:focus-visible) {
+    outline: 2px solid var(--color-cocoa);
+    outline-offset: 3px;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    padding: 0.5rem 0.75rem;
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+  .error {
+    margin-top: 0.375rem;
+    color: var(--color-error);
+    font-size: 1rem;
+  }
+  .action,
+  .link-button {
+    min-height: 2.75rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .action {
+    min-width: 9rem;
+    border: 1px solid var(--color-cocoa);
+    border-radius: var(--radius-card);
+    padding: 0.75rem 1.5rem;
+  }
+  .action-primary {
+    background: var(--color-cocoa);
+    color: var(--color-cream);
+  }
+  .action:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+  .link-button {
+    width: 100%;
+    text-decoration: underline;
+    font-size: 0.75rem;
   }
 }

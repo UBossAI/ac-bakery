@@ -27,10 +27,13 @@ const languages: Lang[] = ['en', 'es'];
 </nav>
 
 <script>
+  import { trackEvent } from '../../lib/monitoring';
+
   // Keep the visitor at the same section when switching language. Plain links work without this.
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-language-link]')) {
     link.addEventListener('click', () => {
       link.hash = window.location.hash;
+      trackEvent('language_toggle', { to: link.lang });
     });
   }
 </script>

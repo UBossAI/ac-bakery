@@ -15,5 +15,7 @@ test('en: premium flavors', async ({ page }) => {
 
 test('es: Spanish premium flavors', async ({ page }) => {
   await page.goto('/es/');
-  await expect(page.getByText('INCLUYE HASTA CUATRO VARIEDADES')).toBeVisible();
+  await expect(
+    page.locator('[data-section="strawberries"]').getByText('INCLUYE HASTA CUATRO VARIEDADES'),
+  ).toBeVisible();
 });

@@ -1,6 +1,7 @@
 ---
 import { business } from '../../config/business';
 import { t, type Lang } from '../../i18n';
+import InstagramLink from '../ui/InstagramLink.astro';
 import LanguageToggle from '../ui/LanguageToggle.astro';
 
 interface Props {
@@ -20,6 +21,9 @@ const legal = [
   <p class="mt-2">{business.signature}</p>
   <p class="text-taupe mt-4">{t(lang, 'about.thanks')}</p>
   <div class="mt-4">
+    <InstagramLink lang={lang} />
+  </div>
+  <div class="mt-2">
     <LanguageToggle lang={lang} />
   </div>
   {legal.map((link) => (

@@ -18,6 +18,10 @@ test('en: five specialties with her notes', async ({ page }) => {
 
 test('es: Spanish specialties', async ({ page }) => {
   await page.goto('/es/');
-  await expect(page.getByText('FLAN DE CARAMELO CLÁSICO')).toBeVisible();
-  await expect(page.getByText('Personaliza tu carlota')).toBeVisible();
+  await expect(
+    page.locator('[data-section="specialties"]').getByText('FLAN DE CARAMELO CLÁSICO'),
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-section="specialties"]').getByText('Personaliza tu carlota'),
+  ).toBeVisible();
 });

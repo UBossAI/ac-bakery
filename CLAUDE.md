@@ -5,6 +5,8 @@ Full spec: `ac-bakery-website-claude-prompt.md` (kept local, not committed).
 
 ## Working rules
 
+- Use the latest stable version of every runtime, Action and package, pinned exactly; list them in
+  the PR. Node 26 is the floor.
 - One PR per milestone, then stop until Robert says it is merged.
 - GitHub issue first; branch `feature/<linear-ticket-id>` from `main`. Never push to `main`, never merge.
 - Conventional commit messages.
@@ -19,12 +21,12 @@ Full spec: `ac-bakery-website-claude-prompt.md` (kept local, not committed).
 
 - Business name only in `src/config/business.ts`. Signature: Angelic Creations Pastry.
 - Her copy stays exactly as written; only the typos COSTUMER, DESERT and CARRO are fixed.
-- No phone, email, address, town or Instagram until confirmed.
+- No phone, email, address or town until confirmed. Instagram is confirmed: @angeliic.pastry.
 - Never: "affordable", "cheap", "budget-friendly", emoji, clip-art, gradients.
 - Photos are placeholders, flagged in `src/config/photos.ts`, never captioned as her work.
 
 ## Milestones
 
-1. [ ] Foundation and digitized Canva sections (EN/ES): in review
-2. [ ] Flavor panel, guided order form, n8n POST
+1. [x] Foundation and digitized Canva sections (EN/ES): merged
+2. [ ] Flavor panel, guided order form, n8n POST: in review
 3. [ ] SEO, structured data, preview protection, quality gates, Vercel steps
