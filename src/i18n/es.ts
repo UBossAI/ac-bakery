@@ -136,6 +136,11 @@ export const es: Dictionary = {
     'Caja abierta de fresas cubiertas de chocolate oscuro, con leche, blanco y verde, con hilos decorativos',
   'alt.mini-desserts':
     'Plato con mini cheesecakes, vasitos de postre, brownies con crema y tartaletas de frutos rojos',
+  'alt.cheesecake': 'Rebanada de cheesecake con base de galleta y el cheesecake entero detrás',
+  'alt.chocoflan':
+    'Chocoflan con base de pastel de chocolate, flan encima y caramelo, sin una rebanada',
+  'alt.carlota': 'Porción cuadrada de carlota de limón en capas con rodajas y ralladura de limón',
+  'alt.caramel-flan': 'Flan de caramelo en su salsa con una rebanada cortada',
   'alt.hero':
     'Mesa de postres con un pastel marfil de tres pisos, macarons, mini postres y flores blancas',
   'alt.red-velvet': 'Rebanada de pastel red velvet con frosting de queso crema',

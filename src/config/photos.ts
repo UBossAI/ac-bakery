@@ -35,7 +35,7 @@ export const photos = {
   'dulce-de-leche': placeholder(
     'dulce-de-leche-caramel-still-life.jpg',
     'alt.dulce-de-leche',
-    'Specialties (caramel flan); flavor panel',
+    'Flavor panel (filling)',
   ),
   cocoa: placeholder('cocoa-and-ganache-still-life.jpg', 'alt.cocoa', 'Flavor panel'),
   pistachio: placeholder('pistachio-cream-still-life.jpg', 'alt.pistachio', 'Flavor panel'),
@@ -51,6 +51,10 @@ export const photos = {
     'alt.mini-desserts',
     'Mini desserts',
   ),
+  cheesecake: placeholder('classic-cheesecake.jpg', 'alt.cheesecake', 'Specialties'),
+  chocoflan: placeholder('chocoflan.jpg', 'alt.chocoflan', 'Specialties'),
+  carlota: placeholder('carlota.jpg', 'alt.carlota', 'Specialties'),
+  'caramel-flan': placeholder('classic-caramel-flan.jpg', 'alt.caramel-flan', 'Specialties'),
 } satisfies Record<string, PhotoEntry>;
 
 export type PhotoId = keyof typeof photos;

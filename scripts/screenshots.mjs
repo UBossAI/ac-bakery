@@ -10,7 +10,7 @@ await Promise.all(
   Object.entries(viewports).flatMap(([device, viewport]) =>
     Object.entries(pages).map(async ([lang, path]) => {
       const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
-      await page.goto(`http://127.0.0.1:4321${path}`);
+      await page.goto(`http://127.0.0.1:${process.env.E2E_PORT ?? '4321'}${path}`);
       // Load lazy images before capturing.
       for (const image of await page.locator('img').all()) {
         await image.scrollIntoViewIfNeeded();

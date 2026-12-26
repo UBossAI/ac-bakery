@@ -18,3 +18,7 @@ All files below are **generated placeholders**, not her work. Never caption them
 | tres-leches-cake-slice.jpg                 | Generated placeholder |
 | chocolate-strawberries-box.jpg             | Generated placeholder |
 | mini-desserts-assortment.jpg               | Generated placeholder |
+| classic-cheesecake.jpg                     | Generated placeholder |
+| chocoflan.jpg                              | Generated placeholder |
+| carlota.jpg                                | Generated placeholder |
+| classic-caramel-flan.jpg                   | Generated placeholder |

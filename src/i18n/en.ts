@@ -132,6 +132,11 @@ export const en = {
     'Open box of chocolate-covered strawberries with dark, milk, white and green drizzled coatings',
   'alt.mini-desserts':
     'Plate of mini cheesecakes, dessert cups, brownies with cream and berry tarts',
+  'alt.cheesecake': 'Slice of cheesecake with a crumb crust, with the whole cheesecake behind it',
+  'alt.chocoflan':
+    'Chocoflan with a chocolate cake base, flan on top and caramel, one slice removed',
+  'alt.carlota': 'Square of layered lime carlota topped with lime slices and zest',
+  'alt.caramel-flan': 'Caramel flan in caramel sauce with one slice cut',
   'alt.hero':
     'Dessert table with a three-tier ivory cake, macarons, mini desserts and white flowers',
   'alt.red-velvet': 'Slice of red velvet cake with cream cheese frosting',

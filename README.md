@@ -27,6 +27,6 @@ the owner's review.
 
 - Every photo is a generated placeholder (`src/config/photos.ts`). To swap in a real one, add the
   file to `src/assets/photos/` and edit its entry.
-- Cheesecake, chocoflan and carlota show a typographic card until real photos exist.
+- A specialty without a photo falls back to a typographic card (`PhotoSlot.astro`).
 - Contact details are empty in `src/config/business.ts` and render nothing.
 - Cake prices and servings are examples to confirm with the owner.

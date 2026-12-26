@@ -12,8 +12,8 @@ test('en: five specialties with her notes', async ({ page }) => {
   ]);
   await expect(section.getByText('Customize your cheesecake')).toBeVisible();
   await expect(section.getByText('Customize your carlota')).toBeVisible();
-  // Cheesecake, chocoflan and carlota wait for her photos.
-  await expect(section.locator('[data-photo-slot]')).toHaveCount(3);
+  await expect(section.getByRole('img')).toHaveCount(5);
+  await expect(section.locator('[data-photo-slot]')).toHaveCount(0);
 });
 
 test('es: Spanish specialties', async ({ page }) => {

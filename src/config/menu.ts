@@ -31,8 +31,11 @@ export type SpecialtyId = (typeof specialties)[number];
 
 /** Specialties left out here show a typographic card until she sends real photos. */
 export const specialtyPhotos: Partial<Record<SpecialtyId, PhotoId>> = {
+  cheesecake: 'cheesecake',
   tiramisu: 'tiramisu',
-  'caramel-flan': 'dulce-de-leche',
+  chocoflan: 'chocoflan',
+  'caramel-flan': 'caramel-flan',
+  carlota: 'carlota',
 };
 
 export const specialtiesWithNote = ['cheesecake', 'carlota'] as const;
