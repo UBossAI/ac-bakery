@@ -1,0 +1,53 @@
+---
+/** Prepares the panel's text and images at build time and hands them to the Svelte island. */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { panelImages } from '../../config/flavorPanel';
+import { cakeFlavorPhotos, cakeFlavors } from '../../config/menu';
+import { photos, type PhotoId } from '../../config/photos';
+import { t, type Lang } from '../../i18n';
+import Panel from './Panel.svelte';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/photos/*.jpg', {
+  eager: true,
+});
+
+async function picture(id: PhotoId, width: number) {
+  const file = files[`../../assets/photos/${photos[id].file}`];
+  if (!file) throw new Error(`Missing photo file: ${photos[id].file}`);
+  const image = await getImage({ src: file.default, width, format: 'webp' });
+  return { src: image.src, alt: t(lang, photos[id].altKey) };
+}
+
+const flavors = await Promise.all(
+  cakeFlavors.map(async (id) => ({
+    id,
+    title: t(lang, `flavor.${id}.name`),
+    description: t(lang, `flavor.${id}.description`),
+    hero: await picture(cakeFlavorPhotos[id], 960),
+    parts: (['cake', 'filling', 'frosting'] as const).map((part) => ({
+      label: t(lang, `panel.${part}`),
+      text: t(lang, `panel.${id}.${part}`),
+    })),
+    notes: await Promise.all(
+      (['taste', 'texture', 'pairs'] as const).map(async (note) => ({
+        label: t(lang, `panel.${note}`),
+        text: t(lang, `panel.${id}.${note}`),
+        image: await picture(panelImages[id][note], 480),
+      })),
+    ),
+  })),
+);
+---
+
+<Panel
+  client:idle
+  flavors={flavors}
+  orderLabel={t(lang, 'panel.order')}
+  closeLabel={t(lang, 'panel.close')}
+/>

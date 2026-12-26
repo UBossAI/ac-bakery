@@ -1,8 +1,6 @@
 ---
-/** Static rendering of her order form. PR 2 replaces the lists with the guided form. */
-import { customerFields, eventFields, paymentTerms } from '../../config/menu';
-import { t, type Lang } from '../../i18n';
-import BulletList from '../ui/BulletList.astro';
+import { dictionaries, t, type Lang } from '../../i18n';
+import OrderForm from '../order/OrderForm.svelte';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 interface Props {
@@ -12,23 +10,15 @@ const { lang } = Astro.props;
 ---
 
 <section id="order" aria-labelledby="order-heading" class="section bg-cream-deep">
-  <div class="container-page">
+  <div class="container-page max-w-3xl">
     <SectionHeading id="order-heading">{t(lang, 'order.heading')}</SectionHeading>
-    <div class="bg-white border-hairline rounded-card grid gap-10 border p-6 md:grid-cols-2 md:p-12">
-      <div class="space-y-10">
-        <div>
-          <h3 class="label mb-4 text-base">{t(lang, 'order.customer')}</h3>
-          <BulletList items={customerFields.map((id) => t(lang, `order.customer.${id}`))} />
-        </div>
-        <div>
-          <h3 class="label mb-4 text-base">{t(lang, 'order.event')}</h3>
-          <BulletList items={eventFields.map((id) => t(lang, `order.event.${id}`))} />
-        </div>
-      </div>
-      <div class="md:self-end">
-        <h3 class="label mb-4 text-base">{t(lang, 'order.payment')}</h3>
-        <BulletList items={paymentTerms.map((id) => t(lang, `order.payment.${id}`))} />
-      </div>
+    <div class="bg-white border-hairline rounded-card border p-5 md:p-10">
+      <OrderForm
+        client:visible
+        lang={lang}
+        strings={dictionaries[lang]}
+        endpoint={import.meta.env.PUBLIC_ORDER_ENDPOINT ?? ''}
+      />
     </div>
   </div>
 </section>
