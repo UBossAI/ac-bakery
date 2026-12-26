@@ -164,6 +164,12 @@ export const en = {
   'form.progress': 'Step {current} of {total}',
   'form.back': 'Back',
   'form.next': 'Continue',
+  'turnstile.label': 'Security check',
+  'turnstile.wait': 'The security check is still running. Please send again in a moment.',
+  'turnstile.failed':
+    'We could not complete the security check. Your answers are still here. Please try again in a moment.',
+  'turnstile.again': 'Try the check again',
+  'turnstile.noscript': 'Please turn on JavaScript to send your order request.',
   'form.send': 'Send order request',
   'form.sending': 'Sending',
   'form.optional': 'optional',

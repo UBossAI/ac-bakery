@@ -18,6 +18,7 @@ const { lang } = Astro.props;
         lang={lang}
         strings={dictionaries[lang]}
         endpoint={import.meta.env.PUBLIC_ORDER_ENDPOINT ?? ''}
+        siteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? ''}
       />
     </div>
   </div>

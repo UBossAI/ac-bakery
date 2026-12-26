@@ -8,6 +8,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist/',
+      'dist-turnstile/',
       '.astro/',
       '_source/',
       'playwright-report/',

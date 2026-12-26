@@ -39,10 +39,32 @@ the two pages built from the same config and copy. Cake estimate prices are left
 | ---------------------------- | ------------------------------------------------------------------------------ |
 | `PUBLIC_SITE_URL`            | Full origin, used for canonical, hreflang, social tags, sitemap and llms.txt   |
 | `PUBLIC_SITE_ENV`            | Only `production` opens the site to search engines. Anything else is a preview |
+| `PUBLIC_TURNSTILE_SITE_KEY`  | Cloudflare Turnstile site key. Empty means no security check                   |
 | `PUBLIC_ORDER_ENDPOINT`      | n8n webhook for the order form. Empty means stub mode                          |
 | `PUBLIC_MONITORING_ENDPOINT` | Optional. Empty sends nothing                                                  |
 
 All are read at build time, so redeploy after changing one.
+
+## Security check (Cloudflare Turnstile)
+
+With `PUBLIC_TURNSTILE_SITE_KEY` set, the last form step shows a Turnstile widget and the order is
+sent with a `cf-turnstile-response` multipart field. The script loads only on that step. Without the
+key there is no widget. Stub mode still depends only on `PUBLIC_ORDER_ENDPOINT`.
+
+1. In Cloudflare: **Turnstile, Add widget**, add the site's hostname (`acbakery.uboss.ai`, and
+   `localhost` if you want it locally), mode **Managed**.
+2. Put the **site key** in `PUBLIC_TURNSTILE_SITE_KEY` and redeploy.
+3. Keep the **secret key** in n8n only. Never put it in this repo or in a `PUBLIC_` variable.
+
+**The widget alone does not stop anyone.** The order webhook must check the token:
+
+- POST `secret` and `response` (the field above) to
+  `https://challenges.cloudflare.com/turnstile/v0/siteverify`.
+- If `success` is not `true`, answer **403** and do not send the order. The form then shows the retry
+  message. Send the CORS headers on the 403 too.
+- A token lasts 5 minutes and works once.
+
+To try it locally, use Cloudflare's test site key `1x00000000000000000000AA` (always passes).
 
 ## Deploy a preview on Vercel
 

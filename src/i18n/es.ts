@@ -168,6 +168,13 @@ export const es: Dictionary = {
   'form.progress': 'Paso {current} de {total}',
   'form.back': 'Atrás',
   'form.next': 'Continuar',
+  'turnstile.label': 'Verificación de seguridad',
+  'turnstile.wait':
+    'La verificación de seguridad todavía está en curso. Envía de nuevo en un momento.',
+  'turnstile.failed':
+    'No pudimos completar la verificación de seguridad. Tus respuestas siguen aquí. Inténtalo de nuevo en un momento.',
+  'turnstile.again': 'Repetir la verificación',
+  'turnstile.noscript': 'Activa JavaScript para enviar tu solicitud de pedido.',
   'form.send': 'Enviar solicitud de pedido',
   'form.sending': 'Enviando',
   'form.optional': 'opcional',

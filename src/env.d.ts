@@ -5,5 +5,6 @@ declare const __BUILD__: string;
 
 interface ImportMetaEnv {
   readonly PUBLIC_ORDER_ENDPOINT?: string;
+  readonly PUBLIC_TURNSTILE_SITE_KEY?: string;
   readonly PUBLIC_MONITORING_ENDPOINT?: string;
 }
