@@ -36,10 +36,13 @@ describe('preview protection', () => {
     expect(robotsTxt(false, 'x')).toBe([...previewBots.map(allow), rest].join('\n'));
   });
 
-  it('adds the search crawlers and the sitemap in production', () => {
+  it('disallows nothing in production and keeps the sitemap', () => {
     const sitemap = 'https://a.example/sitemap-index.xml';
-    const groups = [...searchBots, ...previewBots].map(allow);
-    expect(robotsTxt(true, sitemap)).toBe(`${[...groups, rest].join('\n')}\nSitemap: ${sitemap}\n`);
+    const live = robotsTxt(true, sitemap);
+    const groups = [...searchBots, ...previewBots].map(allow).join('\n');
+    expect(live).toBe(`${groups}\nSitemap: ${sitemap}\n`);
+    expect(live).not.toContain('Disallow');
+    expect(live).not.toContain('User-agent: *');
   });
 });
 

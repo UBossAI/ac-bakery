@@ -74,10 +74,10 @@ browser tests need network access to `challenges.cloudflare.com`. To see the wid
 
 ## robots.txt
 
-Every build lets link-preview bots (Facebook, Meta, X, Slack, LinkedIn, WhatsApp, Telegram, Discord)
-read the page, so a shared link shows its card, and disallows every agent not named. Production also
-allows Googlebot, OAI-SearchBot, PerplexityBot and Claude-SearchBot; other search engines, such as
-Bing, stay out. Previews also carry `noindex, nofollow`. The lists are in `src/config/seo.ts`.
+A preview lets only link-preview bots (Facebook, Meta, X, Slack, LinkedIn, WhatsApp, Telegram,
+Discord) read the page, so a shared link shows its card, disallows everyone else and carries
+`noindex, nofollow`. Production allows all crawlers, disallows nothing and lists the sitemap. The bot
+lists are in `src/config/seo.ts`.
 
 ## Deploy a preview on Vercel
 

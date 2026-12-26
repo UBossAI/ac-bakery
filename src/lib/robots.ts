@@ -1,14 +1,15 @@
 import { allowedCrawlers, linkPreviewBots } from '../config/seo';
 
+const allow = (agent: string) => `User-agent: ${agent}\nAllow: /\n`;
+
 /**
- * Link-preview bots may always read the page, so a shared link shows its card. Search crawlers
- * are let in only in production. Everything else is disallowed.
+ * Production is open to every crawler: the named ones are listed and nothing is disallowed.
+ * A preview lets in only the link-preview bots, so a shared link still shows its card.
  */
 export function robotsTxt(production: boolean, sitemapUrl: string): string {
-  const allowed = [...(production ? allowedCrawlers : []), ...linkPreviewBots];
-  const groups = [
-    ...allowed.map((agent) => `User-agent: ${agent}\nAllow: /\n`),
-    'User-agent: *\nDisallow: /\n',
-  ].join('\n');
-  return production ? `${groups}\nSitemap: ${sitemapUrl}\n` : groups;
+  if (production) {
+    const named = [...allowedCrawlers, ...linkPreviewBots].map(allow).join('\n');
+    return `${named}\nSitemap: ${sitemapUrl}\n`;
+  }
+  return [...linkPreviewBots.map(allow), 'User-agent: *\nDisallow: /\n'].join('\n');
 }
