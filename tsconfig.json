@@ -4,6 +4,7 @@
   "exclude": [
     "dist",
     "dist-turnstile",
+    "dist-turnstile-fail",
     "dist-e2e",
     "node_modules",
     "playwright-report",

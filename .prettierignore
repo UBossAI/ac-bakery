@@ -1,6 +1,7 @@
 _source/
 dist/
 dist-turnstile/
+dist-turnstile-fail/
 dist-e2e/
 .astro/
 playwright-report/

@@ -17,7 +17,7 @@ Needs Node 26 (see `.nvmrc`).
     npm run test:e2e                  # includes the axe accessibility gate
     npm run lighthouse                # needs Chrome
 
-`test:e2e` makes its own preview build in `dist-e2e/` and ignores the values in `.env`.
+`test:e2e` makes its own preview build in `dist-e2e/` with its own settings, whatever your shell has set.
 `lighthouse` makes a production-mode build into `dist/`, so run `npm run build` again afterwards.
 If a dev server holds port 4321, set `E2E_PORT=4399`.
 
@@ -66,9 +66,11 @@ key there is no widget. Stub mode still depends only on `PUBLIC_ORDER_ENDPOINT`.
 
 If the script fails or takes more than 15 seconds, the customer sees a retry message.
 
-Locally, put `PUBLIC_TURNSTILE_SITE_KEY=<key>` in `.env` in the repo root (git ignores it) and restart
-the dev server. `npm run screenshots` sends a test order, so build for it with
-`PUBLIC_TURNSTILE_SITE_KEY= npm run build`. To try the widget without your own key, use Cloudflare's test site key `1x00000000000000000000AA` (always passes).
+The real site key is set only in Vercel. CI and Playwright use Cloudflare's public test keys,
+`1x00000000000000000000AA` (always passes) and `2x00000000000000000000AB` (always fails), so the
+browser tests need network access to `challenges.cloudflare.com`. To see the widget locally:
+
+    PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run dev
 
 ## Deploy a preview on Vercel
 
