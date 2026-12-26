@@ -1,0 +1,36 @@
+---
+import { paths, t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const languages: Lang[] = ['en', 'es'];
+---
+
+<nav aria-label={t(lang, 'a11y.language')} class="label flex items-center justify-center text-sm">
+  {languages.map((code, index) => (
+    <>
+      {index > 0 && <span aria-hidden="true" class="bg-hairline h-4 w-px" />}
+      <a
+        href={paths[code]}
+        hreflang={code}
+        lang={code}
+        data-language-link
+        aria-current={code === lang ? 'true' : undefined}
+        class="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-8 aria-[current=true]:underline"
+      >
+        {code.toUpperCase()}
+      </a>
+    </>
+  ))}
+</nav>
+
+<script>
+  // Keep the visitor at the same section when switching language. Plain links work without this.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-language-link]')) {
+    link.addEventListener('click', () => {
+      link.hash = window.location.hash;
+    });
+  }
+</script>

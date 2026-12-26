@@ -1,0 +1,49 @@
+---
+import { business } from '../../config/business';
+import { t, type Lang } from '../../i18n';
+import LanguageToggle from '../ui/LanguageToggle.astro';
+import NavLinks from '../ui/NavLinks.astro';
+import Photo from '../ui/Photo.astro';
+import Wordmark from '../ui/Wordmark.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section
+  data-section="hero"
+  class="relative md:flex md:min-h-[44rem] md:items-center md:overflow-hidden"
+>
+  <div class="relative h-96 overflow-hidden md:absolute md:inset-0 md:h-auto">
+    <Photo
+      id="hero"
+      lang={lang}
+      widths={[640, 960, 1280]}
+      sizes="100vw"
+      class="h-full w-full object-cover object-left md:ml-[-25%] md:w-[125%] md:max-w-none md:object-[center_40%]"
+      priority
+    />
+    <!-- Flat tint so the white wordmark stays readable on the light photo. -->
+    <div class="bg-cocoa/40 absolute inset-0"></div>
+  </div>
+
+  <div class="relative md:grid md:w-full md:grid-cols-[1fr_20rem] md:gap-12 md:px-12">
+    <h1 class="text-white absolute inset-x-0 -top-96 flex h-96 flex-col items-center justify-start pt-8 text-center [text-shadow:0_1px_12px_rgb(59_47_42/0.45)] md:static md:h-auto md:items-start md:justify-center md:pt-0">
+      <span class="sr-only">{business.name}</span>
+      <span aria-hidden="true">
+        <Wordmark />
+      </span>
+    </h1>
+
+    <div class="bg-white rounded-nav mx-4 my-4 px-6 py-4 md:mx-0 md:py-14">
+      <nav aria-label={t(lang, 'a11y.nav')}>
+        <NavLinks lang={lang} class="md:space-y-10" linkClass="text-sm" />
+      </nav>
+      <div class="border-hairline mt-2 border-t pt-2 md:mt-10">
+        <LanguageToggle lang={lang} />
+      </div>
+    </div>
+  </div>
+</section>

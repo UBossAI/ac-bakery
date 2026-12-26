@@ -1,0 +1,12 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="marker:text-taupe list-disc space-y-2 pl-5">
+  {items.map((item) => (
+    <li>{item}</li>
+  ))}
+</ul>

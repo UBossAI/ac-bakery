@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #f1eae0;
+  --color-cream-deep: #e9dfd2;
+  --color-sand: #dcc9a8;
+  --color-blush: #e6d2c1;
+  --color-white: #ffffff;
+  --color-cocoa: #3b2f2a;
+  /* Spec value #7A6A5E is below 4.5:1 on cream-deep, so it is darkened. */
+  --color-taupe: #665750;
+  /* Spec value #CBBBA9 is below 3:1 for borders, so it is darkened. */
+  --color-hairline: #8a7a6a;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', system-ui, sans-serif;
+
+  --tracking-label: 0.18em;
+  --radius-card: 2px;
+  --radius-nav: 24px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cocoa);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Wide-tracked sans used for nav, names and small headings. */
+  .label {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .section {
+    padding: 4rem 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding: 6rem 3rem;
+    }
+  }
+
+  .container-page {
+    margin-inline: auto;
+    max-width: 68rem;
+  }
+}

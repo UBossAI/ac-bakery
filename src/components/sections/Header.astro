@@ -1,0 +1,28 @@
+---
+/** Mobile top bar. On desktop the hero carries the navigation. */
+import { business } from '../../config/business';
+import { t, type Lang } from '../../i18n';
+import LanguageToggle from '../ui/LanguageToggle.astro';
+import NavLinks from '../ui/NavLinks.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<header class="border-hairline border-b px-4 md:hidden">
+  <div class="flex items-center justify-between">
+    <a href="#main" class="flex min-h-11 min-w-11 items-center text-3xl" aria-label={business.name}>
+      {business.wordmark.initials}
+    </a>
+    <LanguageToggle lang={lang} />
+  </div>
+  <nav aria-label={t(lang, 'a11y.nav')}>
+    <NavLinks
+      lang={lang}
+      class="flex flex-wrap justify-center gap-x-5"
+      linkClass="text-[0.6875rem] tracking-[0.12em]"
+    />
+  </nav>
+</header>

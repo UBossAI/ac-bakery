@@ -1,0 +1,30 @@
+---
+/** Fillings, frosting, size and more flavors. */
+import { fillings, frostings, moreFlavors, sizes } from '../../config/menu';
+import { t, type Lang } from '../../i18n';
+import BulletList from '../ui/BulletList.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section data-section="extras" class="section">
+  <div class="container-page grid gap-12 md:grid-cols-3">
+    <div>
+      <h2 class="label mb-5 text-lg">{t(lang, 'fillings.heading')}</h2>
+      <BulletList items={fillings.map((id) => t(lang, `filling.${id}`))} />
+    </div>
+    <div>
+      <h2 class="label mb-5 text-lg">{t(lang, 'frosting.heading')}</h2>
+      <BulletList items={frostings.map((id) => t(lang, `frosting.${id}`))} />
+      <h2 class="label mt-12 mb-5 text-lg">{t(lang, 'size.heading')}</h2>
+      <BulletList items={sizes.map((size) => t(lang, `size.${size}`))} />
+    </div>
+    <div>
+      <h2 class="label mb-5 text-lg">{t(lang, 'more.heading')}</h2>
+      <BulletList items={moreFlavors.map((id) => t(lang, `more.${id}`))} />
+    </div>
+  </div>
+</section>

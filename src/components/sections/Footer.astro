@@ -1,0 +1,30 @@
+---
+import { business } from '../../config/business';
+import { t, type Lang } from '../../i18n';
+import LanguageToggle from '../ui/LanguageToggle.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// TODO: privacy policy and terms. Each link appears once its URL is set in the business config.
+const legal = [
+  { href: business.privacyUrl, text: t(lang, 'footer.privacy') },
+  { href: business.termsUrl, text: t(lang, 'footer.terms') },
+].filter((link) => link.href);
+---
+
+<footer class="section py-12 text-center md:py-16">
+  <p class="label text-base">{business.name}</p>
+  <p class="mt-2">{business.signature}</p>
+  <p class="text-taupe mt-4">{t(lang, 'about.thanks')}</p>
+  <div class="mt-4">
+    <LanguageToggle lang={lang} />
+  </div>
+  {legal.map((link) => (
+    <a href={link.href} class="inline-flex min-h-11 items-center px-3 underline">
+      {link.text}
+    </a>
+  ))}
+</footer>

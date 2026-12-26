@@ -1,0 +1,20 @@
+---
+/** Typographic card that holds a place until a real photo exists. Decorative. */
+import { business } from '../../config/business';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  data-photo-slot
+  class:list={[
+    'bg-cream-deep border-hairline rounded-card flex items-center justify-center border',
+    className,
+  ]}
+>
+  <span class="text-taupe font-serif text-5xl">{business.wordmark.initials}</span>
+</div>
