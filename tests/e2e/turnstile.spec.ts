@@ -1,11 +1,11 @@
 /**
- * The security check, against the second build. Its files are served from disk and Cloudflare's
- * script is replaced, so nothing here depends on the network.
+ * The security check, against builds made with Cloudflare's test keys, served from disk. Most tests
+ * replace Cloudflare's script to control each case. The last group loads the real one.
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { extname, join } from 'node:path';
-import { outDir } from './build-turnstile';
+import { builds } from './build-turnstile';
 import { languages } from './helpers';
 
 const site = 'http://turnstile.test';
@@ -37,7 +37,8 @@ async function openContactStep(
   page: Page,
   path: string,
   statuses: number[] = [200],
-  script = { blocked: false },
+  script: { blocked?: boolean; stalled?: boolean; real?: boolean } = {},
+  outDir = builds.passes.outDir,
 ) {
   const posts: string[] = [];
   const scripts: string[] = [];
@@ -52,7 +53,9 @@ async function openContactStep(
   });
   await page.route('https://challenges.cloudflare.com/**', (route) => {
     if (script.blocked) return route.abort();
+    if (script.stalled) return; // never answered
     scripts.push(route.request().url());
+    if (script.real) return route.continue();
     return route.fulfill({ contentType: 'text/javascript', body: fakeApi });
   });
 
@@ -134,4 +137,49 @@ test('a blocked script shows the message and can be retried', async ({ page }) =
   await retry.click();
   await expect(page.locator('[data-turnstile] button')).toBeVisible();
   expect(posts).toEqual([]);
+});
+
+test('a stalled script gives up and offers a retry', async ({ page }) => {
+  await page.clock.install();
+  // Registered first, so the request is left hanging instead of being answered.
+  const { posts } = await openContactStep(page, '/', [200], { stalled: true });
+  const retry = page.getByRole('button', { name: 'Try the check again' });
+  await expect(retry).toBeHidden();
+  await page.clock.fastForward(16_000);
+  await expect(retry).toBeVisible();
+  await expect(page.locator('#order').getByText(/could not complete/)).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
+test.describe("with Cloudflare's script and test keys", () => {
+  const real = { real: true };
+
+  test('the always-pass key yields a token that is sent', async ({ page }) => {
+    const { next, posts } = await openContactStep(page, '/', [200], real);
+    // Cloudflare's test keys always hand out this dummy token.
+    await expect(async () => {
+      await next();
+      expect(posts).toHaveLength(1);
+    }).toPass();
+    expect(posts[0]).toContain('name="cf-turnstile-response"\r\n\r\nXXXX.DUMMY.TOKEN.XXXX');
+    await expect(success(page)).toBeVisible();
+  });
+
+  for (const { lang, path } of languages) {
+    test(`${lang}: the always-fail key shows the retry message`, async ({ page }) => {
+      const { next, posts } = await openContactStep(page, path, [200], real, builds.fails.outDir);
+      const message = lang === 'en' ? /could not complete/ : /No pudimos completar/;
+      await expect(page.locator('#order').getByText(message)).toBeVisible();
+      await expect(page.locator('#order [role="group"] > button')).toBeVisible();
+      await next();
+      expect(posts).toEqual([]);
+      await expect(page.locator('#fullName')).toHaveValue('Jane Doe');
+
+      const { violations } = await new AxeBuilder({ page })
+        .include('#order')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(violations.map((v) => v.id)).toEqual([]);
+    });
+  }
 });

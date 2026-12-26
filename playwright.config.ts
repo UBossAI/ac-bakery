@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { buildEnv, siteDir } from './tests/e2e/build-env';
 
 const port = process.env.E2E_PORT ?? '4321';
 const url = `http://127.0.0.1:${port}`;
@@ -21,12 +22,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
     },
   ],
-  // Tests run against the built site, so run `npm run build` first.
+  // Tests run against their own build of the site.
   webServer: {
-    command: `npm run preview -- --host 127.0.0.1 --port ${port}`,
+    command: `npx --no-install astro build --outDir ${siteDir} && npm run preview -- --outDir ${siteDir} --host 127.0.0.1 --port ${port}`,
     url,
     // Astro moves preview to the background when a coding agent runs it; keep it in the foreground.
-    env: { ASTRO_PREVIEW_BACKGROUND: '1' },
+    env: { ...buildEnv, ASTRO_PREVIEW_BACKGROUND: '1' },
     reuseExistingServer: !process.env.CI,
   },
 });
