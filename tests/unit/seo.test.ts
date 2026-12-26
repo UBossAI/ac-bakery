@@ -17,14 +17,32 @@ describe('preview protection', () => {
     ]);
   });
 
-  it('disallows all on previews and names the crawlers in production', () => {
-    expect(robotsTxt(false, 'x')).toBe('User-agent: *\nDisallow: /\n');
-    const live = robotsTxt(true, 'https://a.example/sitemap-index.xml');
-    for (const agent of ['Googlebot', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot']) {
-      expect(live).toContain(`User-agent: ${agent}\nAllow: /`);
-    }
-    expect(live).toContain('Sitemap: https://a.example/sitemap-index.xml');
+  const previewBots = [
+    'facebookexternalhit',
+    'Facebot',
+    'meta-externalagent',
+    'Twitterbot',
+    'Slackbot',
+    'LinkedInBot',
+    'WhatsApp',
+    'TelegramBot',
+    'Discordbot',
+  ];
+  const searchBots = ['Googlebot', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot'];
+  const allow = (agent: string) => `User-agent: ${agent}\nAllow: /\n`;
+  const rest = 'User-agent: *\nDisallow: /\n';
+
+  it('lets only link-preview bots into a preview', () => {
+    expect(robotsTxt(false, 'x')).toBe([...previewBots.map(allow), rest].join('\n'));
+  });
+
+  it('disallows nothing in production and keeps the sitemap', () => {
+    const sitemap = 'https://a.example/sitemap-index.xml';
+    const live = robotsTxt(true, sitemap);
+    const groups = [...searchBots, ...previewBots].map(allow).join('\n');
+    expect(live).toBe(`${groups}\nSitemap: ${sitemap}\n`);
     expect(live).not.toContain('Disallow');
+    expect(live).not.toContain('User-agent: *');
   });
 });
 

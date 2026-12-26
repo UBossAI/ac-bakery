@@ -72,6 +72,13 @@ browser tests need network access to `challenges.cloudflare.com`. To see the wid
 
     PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run dev
 
+## robots.txt
+
+A preview lets only link-preview bots (Facebook, Meta, X, Slack, LinkedIn, WhatsApp, Telegram,
+Discord) read the page, so a shared link shows its card, disallows everyone else and carries
+`noindex, nofollow`. Production allows all crawlers, disallows nothing and lists the sitemap. The bot
+lists are in `src/config/seo.ts`.
+
 ## Deploy a preview on Vercel
 
 1. In Vercel: **Add New, Project**, then import `UBossAI/ac-bakery`. Keep the detected Astro
@@ -83,7 +90,8 @@ browser tests need network access to `challenges.cloudflare.com`. To see the wid
    shows for it.
 4. Open the domain in a private window on your phone. It must load without a Vercel login. (The
    domain follows the `main` branch; other deployment URLs may ask for one.)
-5. Check that `/robots.txt` says `Disallow: /`.
+5. Check that `/robots.txt` ends with `User-agent: *` and `Disallow: /`, then send yourself the link and
+   check that the preview card appears.
 
 Keep `PUBLIC_SITE_ENV=preview` until she says yes. To go live, set it to `production` with the
 final `PUBLIC_SITE_URL` and redeploy. The build fails if the URL is missing.
