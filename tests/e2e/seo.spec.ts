@@ -30,5 +30,32 @@ test('robots.txt, sitemap and llms.txt are built', async ({ request }) => {
   expect((await request.get('/sitemap-index.xml')).ok()).toBe(true);
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   expect(sitemap).toContain('hreflang="es"');
-  expect(await (await request.get('/llms.txt')).text()).toContain('## Order');
 });
+
+test('llms.txt is served as text, with an H1 and links that resolve', async ({ request }) => {
+  const response = await request.get('/llms.txt');
+  expect(response.headers()['content-type']).toMatch(/^text\/(plain|markdown)/);
+  const text = await response.text();
+  expect(text).not.toContain('<html');
+  expect(text).toMatch(/^# .+/);
+  expect(text.length).toBeGreaterThan(50);
+
+  const links = [...text.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map((match) => match[1]!);
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of new Set(links)) {
+    const page = await request.get(`/${link}`);
+    expect(page.headers()['content-type']).toMatch(/^text\/markdown/);
+    expect(await page.text()).toMatch(/^# /);
+  }
+});
+
+for (const { lang, path } of languages) {
+  test(`${lang}: head points to llms.txt and the markdown page`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('link[rel="describedby"]')).toHaveAttribute('href', '/llms.txt');
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
+      'href',
+      `${path}index.md`,
+    );
+  });
+}

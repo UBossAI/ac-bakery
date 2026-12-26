@@ -28,6 +28,11 @@ CI also runs the gitleaks CLI over the whole history. Before making the repo pub
 
 For screenshots, keep `npm run preview -- --host 127.0.0.1` running, then `npm run screenshots`.
 
+## Files for language models
+
+`/llms.txt` follows llmstxt.org v2.1 and links to `/index.md` and `/es/index.md`, markdown versions of
+the two pages built from the same config and copy. Cake estimate prices are left out of them.
+
 ## Environment variables
 
 | Name                         | Purpose                                                                        |

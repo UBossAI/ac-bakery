@@ -5,6 +5,7 @@ import hero from '../assets/photos/hero-dessert-table-placeholder.jpg';
 import { business } from '../config/business';
 import { ogLocales } from '../config/seo';
 import { paths, t, type Lang } from '../i18n';
+import { markdownPaths } from '../lib/markdown';
 import { absoluteUrl, isProduction } from '../lib/site';
 import { bakeryJsonLd, serializeJsonLd } from '../lib/structuredData';
 
@@ -26,6 +27,8 @@ const other: Lang = lang === 'en' ? 'es' : 'en';
   <meta name="robots" content="noindex, nofollow" />
 )}
 <link rel="canonical" href={url} />
+<link rel="describedby" href="/llms.txt" />
+<link rel="alternate" type="text/markdown" href={markdownPaths[lang]} />
 <link rel="alternate" hreflang="en" href={absoluteUrl(paths.en, site)} />
 <link rel="alternate" hreflang="es" href={absoluteUrl(paths.es, site)} />
 <link rel="alternate" hreflang="x-default" href={absoluteUrl(paths.en, site)} />

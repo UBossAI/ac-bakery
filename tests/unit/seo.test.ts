@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { findIdentifiers, isForbiddenFile } from '../../scripts/check-secrets.mjs';
+import { t } from '../../src/i18n';
 import { llmsTxt } from '../../src/lib/llms';
+import { pageMarkdown } from '../../src/lib/markdown';
 import { robotsTxt } from '../../src/lib/robots';
 import { isProduction } from '../../src/lib/site';
 import { bakeryJsonLd, serializeJsonLd } from '../../src/lib/structuredData';
@@ -45,12 +47,33 @@ describe('structured data', () => {
 });
 
 describe('llms.txt', () => {
-  it('has an H1, a blockquote and H2 link lists', () => {
-    const lines = llmsTxt('https://a.example').split('\n');
+  const text = llmsTxt('https://a.example');
+  const lines = text.split('\n');
+
+  it('follows llmstxt.org: H1, blockquote, Base URL, then H2 link lists', () => {
+    expect(text.length).toBeGreaterThan(50);
     expect(lines[0]).toBe('# A.C Bakery & Sweets');
     expect(lines[2]).toMatch(/^> /);
-    expect(lines.filter((line) => line.startsWith('## '))).toEqual(['## Menu', '## Order']);
-    expect(lines.filter((line) => line.startsWith('- ['))).toHaveLength(4);
+    expect(lines[4]).toBe('Base URL: https://a.example/');
+    expect(lines.filter((line) => /^#{2,} /.test(line))).toEqual(['## Menu', '## Order']);
+  });
+
+  it('links to the markdown pages with relative [name](url): notes entries', () => {
+    const links = lines.filter((line) => line.startsWith('- ['));
+    expect(links).toHaveLength(4);
+    for (const link of links) expect(link).toMatch(/^- \[[^\]]+\]\((es\/)?index\.md\): .+/);
+  });
+});
+
+describe('markdown pages', () => {
+  it.each(['en', 'es'] as const)('%s: has the menu, packages and deposit terms', (lang) => {
+    const page = pageMarkdown(lang, 'https://a.example');
+    expect(page.match(/^# /gm)).toHaveLength(1);
+    expect(page).toContain(t(lang, 'flavor.carrot.description'));
+    expect(page).toContain('$335.00');
+    expect(page).toContain(t(lang, 'order.payment.deposit'));
+    expect(page).toContain(t(lang, 'order.payment.balance'));
+    expect(page).not.toMatch(/<[a-z]/i);
   });
 });
 
