@@ -4,7 +4,7 @@ Static Astro site: English at `/`, Spanish at `/es/`.
 
 ## Run
 
-Needs Node 22.12 or newer.
+Needs Node 26 (see `.nvmrc`).
 
     npm ci
     npm run dev          # http://localhost:4321

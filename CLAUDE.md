@@ -5,6 +5,8 @@ Full spec: `ac-bakery-website-claude-prompt.md` (kept local, not committed).
 
 ## Working rules
 
+- Use the latest stable version of every runtime, Action and package, pinned exactly; list them in
+  the PR. Node 26 is the floor.
 - One PR per milestone, then stop until Robert says it is merged.
 - GitHub issue first; branch `feature/<linear-ticket-id>` from `main`. Never push to `main`, never merge.
 - Conventional commit messages.
